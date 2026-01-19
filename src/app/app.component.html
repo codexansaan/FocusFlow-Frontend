@@ -1,0 +1,58 @@
+<div class="container">
+  <h1>FocusFlow - Mis Tareas</h1>
+
+  <div class="form-group">
+  <input [(ngModel)]="nuevaTarea.title" placeholder="Título de la tarea">
+  <input [(ngModel)]="nuevaTarea.description" placeholder="Descripción corta">
+  
+  <select [(ngModel)]="nuevaTarea.priority" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #d1d5db;">
+    <option value="Baja">Baja</option>
+    <option value="Media">Media</option>
+    <option value="Alta">Alta</option>
+  </select>
+
+  <button (click)="agregarTarea()">Guardar Tarea</button>
+</div>
+
+<div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center;">
+  <button (click)="filtroActual = 'Todas'" [style.background]="filtroActual === 'Todas' ? '#2563eb' : '#9ca3af'" style="width: auto; padding: 5px 15px;">Todas</button>
+  <button (click)="filtroActual = 'Alta'" [style.background]="filtroActual === 'Alta' ? '#ef4444' : '#9ca3af'" style="width: auto; padding: 5px 15px;">Alta</button>
+  <button (click)="filtroActual = 'Media'" [style.background]="filtroActual === 'Media' ? '#f59e0b' : '#9ca3af'" style="width: auto; padding: 5px 15px;">Media</button>
+  <button (click)="filtroActual = 'Baja'" [style.background]="filtroActual === 'Baja' ? '#10b981' : '#9ca3af'" style="width: auto; padding: 5px 15px;">Baja</button>
+</div>
+
+  <ul *ngIf="listaDeTareas.length > 0; else sinTareas">
+  
+  <<li *ngFor="let task of obtenerTareasFiltradas()" 
+    class="task-item" 
+    [style.opacity]="task.completed ? '0.5' : '1'"
+    [style.backgroundColor]="task.completed ? '#f3f4f6' : '#ffffff'"
+    [style.borderLeft]="task.priority === 'Alta' ? '8px solid #ef4444' : 
+                        task.priority === 'Media' ? '8px solid #f59e0b' : 
+                        '8px solid #10b981'">
+  
+  <div class="task-info">
+    <h3 [style.textDecoration]="task.completed ? 'line-through' : 'none'">
+      {{ task.title }} 
+      <small style="font-weight: normal; color: #6b7280;">({{task.priority}})</small>
+    </h3>
+    <p>{{ task.description }}</p>
+  </div>
+
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <button (click)="toggleCompletada(task)">
+      {{ task.completed ? 'Deshacer' : 'Completar' }}
+    </button>
+    <button (click)="eliminarTarea(task.id)" style="background: #ef4444;">
+      Eliminar
+    </button>
+  </div>
+</li>
+</ul>
+
+  <ng-template #sinTareas>
+    <p style="text-align: center; color: #9ca3af;">No hay tareas. ¡Agrega la primera!</p>
+  </ng-template>
+</div>
+
+<router-outlet />
